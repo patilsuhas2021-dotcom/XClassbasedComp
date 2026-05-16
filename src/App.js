@@ -1,25 +1,58 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { Component } from "react";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+class App extends Component {
+  constructor(props) {
+    super(props);
+
+    // Initial state
+    this.state = {
+      count: 0,
+    };
+  }
+
+  // Increment function
+  handleIncrement = () => {
+    this.setState((prevState) => ({
+      count: prevState.count + 1,
+    }));
+  };
+
+  // Decrement function
+  handleDecrement = () => {
+    this.setState((prevState) => ({
+      count: prevState.count - 1,
+    }));
+  };
+
+  render() {
+    return (
+      <div
+        style={{
+          textAlign: "center",
+          marginTop: "50px",
+          fontFamily: "Arial",
+        }}
+      >
+        <h1>Counter App</h1>
+
+        {/* Count Display */}
+        <h2>Count: {this.state.count}</h2>
+
+        {/* Increment Button */}
+        <button onClick={this.handleIncrement}>
+          Increment
+        </button>
+
+        {/* Decrement Button */}
+        <button
+          onClick={this.handleDecrement}
+          style={{ marginLeft: "10px" }}
         >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+          Decrement
+        </button>
+      </div>
+    );
+  }
 }
 
 export default App;
